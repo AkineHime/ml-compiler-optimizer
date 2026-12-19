@@ -1,11 +1,16 @@
-# AI-Based Compiler Optimization for MiniC
+# ML Compiler Optimizer
 
-A complete compiler for **MiniC** (a small C dialect) with **six optimization passes** you can switch on and
-off, plus a **machine-learning model that predicts which passes to switch on** for a given program, without
-running it.
+A small compiler that uses machine learning to guess which speed-ups will help a program, without running it.
 
-Every claim is checked on real hardware. We compiled 900 programs with all 64 combinations of passes
-(**57,600 builds**), verified that each build still gives the right answer, and timed each one.
+It compiles **MiniC**, a small version of C, and has **six optimization passes** that can each be switched on or
+off. A model reads the program and picks which ones to use.
+
+**What we found:** on programs it had never seen, the model made code **1.21× faster** on average and slowed down 9%
+of programs. Switching everything on gave 1.22× and slowed 12.4%. So the model matches the simple choice on speed and
+is a little safer, but does not beat it yet.
+
+Every number comes from real timings: 900 programs, each built with all 64 combinations of passes (**57,600 builds**)
+and checked for the right answer.
 
 **Visual report:** [`docs/results.html`](docs/results.html). Download and open it in a browser (or run
 `python minic.py results`) for animated, interactive charts of every result.
